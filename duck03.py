@@ -2,6 +2,8 @@ def input_day03():
 	with open('input03.txt') as file:
 		return file.read().rstrip()
 
+# Advent of Code 2026
+# Day 3: Part 1
 def is_valid_point(point):
 	return point == '#'
 
