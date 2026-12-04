@@ -60,8 +60,13 @@ def ordered_set(string_: str) -> str:
 def solve_day04_part1(barcodes):
 	score, left = 0, 0
 	for barcode in barcodes:
+		barcode = barcode.rstrip('.')
+		if len(barcode) == 0:
+			score += 1
+			continue
+
 		charset = ordered_set(barcode)
-		if len(charset) <= 1:
+		if len(charset) == 1:
 			score += 1
 		else:
 			pattern = re.compile(barcode)
