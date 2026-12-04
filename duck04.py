@@ -21,6 +21,7 @@ def minimal_rep(pattern, barcode, charset):
 	for candidate in rotate(rep):
 		candidate = candidate[:len(barcode)]
 		if match := re.search(pattern, candidate):
+			# print(f'{barcode:<10}', charset)
 			return len(charset), True
 	return 0, False
 
@@ -31,6 +32,11 @@ def minimal_rep_p1(pattern, barcode, charset):
 		for toy in rotate(cat):
 			box.append(toy)
 
+	for i in range(len(charset)):
+		for j in range(i + 2, len(charset)):
+			cat = charset[:i] + charset[j] + charset[i:]
+			box.append(cat)
+
 	for item in box:
 		rep_mult = int_ceil(len(barcode), len(item)) * len(item)
 		rep = item * rep_mult
@@ -38,7 +44,7 @@ def minimal_rep_p1(pattern, barcode, charset):
 		for candidate in rotate(rep):
 			candidate = candidate[:len(barcode)]
 			if match := re.search(pattern, candidate):
-				print(f'{barcode:<10}', item)
+				# print(f'{barcode:<10}', item, charset)
 				return len(item), True
 	return 0, False
 
@@ -59,20 +65,17 @@ def solve_day04_part1(barcodes):
 			score += 1
 		else:
 			pattern = re.compile(barcode)
+
 			score_, done = minimal_rep(pattern, barcode, charset)
 			score += score_
 			if done: continue
 
 			score_, done = minimal_rep_p1(pattern, barcode, charset)
 			score += score_
+			if done: continue
 
-			# if done:
-				# print(f'{barcode:<10}', charset)
-				# left += 1
-
-			if not done:
-				print(f'{barcode:<10}', charset)
-				left += 1
+			print(f'{barcode:<10}', charset)
+			left += 1
 
 	print('Total Score:', score, 'Left:', left)
 
