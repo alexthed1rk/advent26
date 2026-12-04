@@ -1,5 +1,4 @@
 import re
-from itertools import permutations
 
 def input_day04():
 	with open('input04.txt') as file:
@@ -8,6 +7,40 @@ def input_day04():
 			.replace('?', '.') \
 			.rstrip() \
 			.splitlines()
+
+def rotate(string_):
+	return [string_[i:] + string_[:i] for i in range(len(string_))]
+
+def int_ceil(a, b):
+	return (a + b - 1) // b
+
+def minimal_rep(pattern, barcode, charset):
+	rep_mult = int_ceil(len(barcode), len(charset)) * len(charset)
+	rep = charset * rep_mult
+
+	for candidate in rotate(rep):
+		candidate = candidate[:len(barcode)]
+		if match := re.search(pattern, candidate):
+			return len(charset), True
+	return 0, False
+
+def minimal_rep_p1(pattern, barcode, charset):
+	box = list()
+	for item in charset[:-1]:
+		cat = charset + item
+		for toy in rotate(cat):
+			box.append(toy)
+
+	for item in box:
+		rep_mult = int_ceil(len(barcode), len(item)) * len(item)
+		rep = item * rep_mult
+
+		for candidate in rotate(rep):
+			candidate = candidate[:len(barcode)]
+			if match := re.search(pattern, candidate):
+				print(f'{barcode:<10}', item)
+				return len(item), True
+	return 0, False
 
 # Advent of Code 2026
 # Day 4: Part 1
@@ -19,15 +52,29 @@ def ordered_set(string_: str) -> str:
 	return "".join(ordered_list)
 
 def solve_day04_part1(barcodes):
-	score = 0
+	score, left = 0, 0
 	for barcode in barcodes:
 		charset = ordered_set(barcode)
 		if len(charset) <= 1:
 			score += 1
 		else:
-			print(f'{barcode:<10}', charset)
+			pattern = re.compile(barcode)
+			score_, done = minimal_rep(pattern, barcode, charset)
+			score += score_
+			if done: continue
 
-	print("Total Score:", score)
+			score_, done = minimal_rep_p1(pattern, barcode, charset)
+			score += score_
+
+			# if done:
+				# print(f'{barcode:<10}', charset)
+				# left += 1
+
+			if not done:
+				print(f'{barcode:<10}', charset)
+				left += 1
+
+	print('Total Score:', score, 'Left:', left)
 
 def test_day04_part1():
 	test1 = """
@@ -42,8 +89,8 @@ o??v???y
 	.replace('?', '.') \
 	.splitlines()
 
-	solve_day04_part1(test1)
-	# solve_day04_part1(input_day04())
+	# solve_day04_part1(test1)
+	solve_day04_part1(input_day04())
 
 if __name__ == '__main__':
 	test_day04_part1()
