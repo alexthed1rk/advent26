@@ -52,7 +52,7 @@ def solve_day05_part2(commands):
 	command_list = commands.split()
 
 	numbers_box = {0}
-	current_box = numbers_box.copy()
+	current_box = {0}
 
 	while True:
 		search_box = set()
