@@ -4,7 +4,7 @@ def input_day05():
 	with open('input05.txt') as file:
 		return file.read().rstrip()
 
-def run_command(score: int, command: str) -> int:
+def run_command_part1(score: int, command: str) -> int:
 	if command == '[9]':
 		score = score * 10 + 9
 	elif command == '[3]':
@@ -34,6 +34,41 @@ def run_command(score: int, command: str) -> int:
 
 	return score
 
+def run_command_part2(score: int, command: str) -> int:
+	guard = 10_000
+
+	if command == '[9]':
+		guard = score * 10 + 9
+	elif command == '[3]':
+		guard = score * 10 + 3
+	elif command == '[5]':
+		guard = score * 10 + 5
+	elif command == '[*7]':
+		guard = score * 7
+	elif command == '[*9]':
+		guard = score * 9
+	elif command == '[/2]':
+		guard = score // 2
+	elif command == '[/3]':
+		guard = score // 3
+	elif command == '[0->9]':
+		score_string = str(score)\
+			.replace('0', '9')
+		guard = int(score_string)
+	elif command == '[1->9]':
+		score_string = str(score)\
+			.replace('1', '9')
+		guard = int(score_string)
+	elif command == '[oct]':
+		guard = int(oct(score)[2:])
+	elif command == '[bksp]':
+		guard = score // 10
+
+	if guard < 10_000:
+		score = guard
+
+	return score
+
 def solve_day05_part1(commands):
 	command_list = commands.split()
 	numbers_box = set()
@@ -42,10 +77,27 @@ def solve_day05_part1(commands):
 		for item in itertools.product(command_list, repeat=i):
 			score = 0
 			for command in item:
-				score = run_command(score, command)
+				score = run_command_part1(score, command)
 			if score not in numbers_box:
 				numbers_box.add(score)
-				print(f'{score:<3}', item)
+				# print(f'{score:<3}', item)
+
+	print('Score:', sum(list(numbers_box)))
+
+def solve_day05_part2(commands):
+	command_list = commands.split()
+	numbers_box = set()
+
+	count = 0
+	for i in range(1, 100 + 1):
+		for item in itertools.product(command_list, repeat=i):
+			score = 0
+			for command in item:
+				score = run_command_part2(score, command)
+			if score not in numbers_box:
+				numbers_box.add(score)
+				count += 1
+				print(f'{count:<10}', sum(list(numbers_box)))
 
 	print('Score:', sum(list(numbers_box)))
 
@@ -54,5 +106,11 @@ def test_day05_part1():
 	solve_day05_part1(test)
 	solve_day05_part1(input_day05())
 
+def test_day05_part2():
+	test = '[9] [*9] [/2] [1->9] [oct] [bksp]'
+	solve_day05_part2(test)
+	# solve_day05_part2(input_day05())
+
 if __name__ == '__main__':
 	test_day05_part1()
+	test_day05_part2()
