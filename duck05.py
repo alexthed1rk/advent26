@@ -97,6 +97,7 @@ def solve_day05_part2(commands):
 			if score not in numbers_box:
 				numbers_box.add(score)
 
+	current_numbers_count = len(numbers_box)
 	current_box = numbers_box.copy()
 
 	while True:
@@ -107,21 +108,35 @@ def solve_day05_part2(commands):
 				if score_ok:
 					search_box.add(score)
 
+		if not search_box:
+			break
+
 		numbers_box.update(search_box)
+		numbers_count = len(numbers_box)
+
+		if current_numbers_count == numbers_count:
+			break
+
 		del current_box
 		current_box = search_box
-		print('Score:', sum(list(numbers_box)), len(numbers_box))
+		current_numbers_count = numbers_count
+
+	print('Score:', sum(numbers_box))
 
 def test_day05_part1():
 	test = '[9] [*9] [/2] [1->9] [oct] [bksp]'
+	print('test_day05_part1')
 	solve_day05_part1(test)
 	solve_day05_part1(input_day05())
+	print()
 
 def test_day05_part2():
 	test = '[9] [*9] [/2] [1->9] [oct] [bksp]'
-	# solve_day05_part2(test)
+	print('test_day05_part2')
+	solve_day05_part2(test)
 	solve_day05_part2(input_day05())
+	print()
 
 if __name__ == '__main__':
-	# test_day05_part1()
+	test_day05_part1()
 	test_day05_part2()
