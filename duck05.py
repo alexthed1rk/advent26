@@ -1,4 +1,6 @@
+import gc
 import itertools
+import zlib
 
 def input_day05():
 	with open('input05.txt') as file:
@@ -87,17 +89,38 @@ def solve_day05_part1(commands):
 def solve_day05_part2(commands):
 	command_list = commands.split()
 	numbers_box = set()
+	cache_box = dict()
 
-	count = 0
-	for i in range(1, 100 + 1):
+	for item in itertools.product(command_list, repeat=1):
+		score = 0
+		for command in item:
+			score = run_command_part2(score, command)
+		cache_box[zlib.compress(''.join(item).encode("utf-8"), level=1)] = score
+
+	numbers_box.update(set(cache_box.values()))
+
+	for i in range(2, 100 + 1):
+		new_cache_box = dict()
 		for item in itertools.product(command_list, repeat=i):
 			score = 0
-			for command in item:
+			runitem = item
+			cache = zlib.compress(''.join(item).encode("utf-8"), level=1)
+			if cache in cache_box:
+				score = cache_box[cache]
+				runitem = item[i-1:]
+			
+			for command in runitem:
 				score = run_command_part2(score, command)
+
 			if score not in numbers_box:
 				numbers_box.add(score)
-				count += 1
-				print(f'{count:<10}', sum(list(numbers_box)))
+				print('Score:', sum(list(numbers_box)), len(numbers_box), i)
+
+			new_cache_box[cache] = score
+
+		del cache_box
+		gc.collect()
+		cache_box = new_cache_box
 
 	print('Score:', sum(list(numbers_box)))
 
@@ -112,5 +135,5 @@ def test_day05_part2():
 	# solve_day05_part2(input_day05())
 
 if __name__ == '__main__':
-	test_day05_part1()
+	# test_day05_part1()
 	test_day05_part2()
