@@ -8,7 +8,26 @@ def input_day04():
 			.splitlines()
 
 def split_n(s, n):
-	return [s[i: i + n] for i in range(0, len(s), n)]
+	box = [s[i: i + n] for i in range(0, len(s), n)]
+	if len(box[-1]) != n:
+		box[-1] += '.'*(n - len(box[-1]))
+	return box
+
+def match_code(a, b):
+	match = list()
+	for i in range(len(a)):
+		if a[i] == '.' or b[i] == '.':
+			match.append(True)
+		else:
+			match.append(a[i] == b[i])
+	return all(match)
+
+def fill_code(a, b):
+	fill = a
+	for i in range(len(a)):
+		if fill[i] == '.' and b[i] != '.':
+			fill = fill[:i] + b[i] + fill[i+1:]
+	return fill
 
 # Advent of Code 2026
 # Day 4: Part 1
@@ -36,7 +55,20 @@ def solve_day04_part1(barcodes):
 			# print(f'{barcode:<10}', charset)
 			continue
 
-		print(f'{barcode:<10}', charset)
+		# for i in range(2, len(barcode) + 1):
+			# masks = split_n(barcode, i)
+
+			# case 1: a single mask left:
+			# add mask width as score
+			# if len(masks) == 1:
+			# 	score += len(masks[0])
+			# 	print(f'{barcode:<10}', charset, masks)
+			# 	break
+
+			# break
+
+		# if done:
+
 		left += 1
 
 	print('Score:', score, 'Left:', left)
