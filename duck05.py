@@ -50,17 +50,8 @@ def solve_day05_part1(commands):
 
 def solve_day05_part2(commands):
 	command_list = commands.split()
-	numbers_box = set()
 
-	for i in range(1, 3 + 1):
-		for item in itertools.product(command_list, repeat=i):
-			score = 0
-			for command in item:
-				score = run_command(score, command)
-			if score not in numbers_box:
-				numbers_box.add(score)
-
-	current_numbers_count = len(numbers_box)
+	numbers_box = {0}
 	current_box = numbers_box.copy()
 
 	while True:
@@ -68,21 +59,15 @@ def solve_day05_part2(commands):
 		for item in current_box:
 			for command in command_list:
 				score = run_command(item, command)
-				if score < 10_000:
+				if score < 10_000 and score not in numbers_box:
 					search_box.add(score)
 
 		if not search_box:
 			break
 
 		numbers_box.update(search_box)
-		numbers_count = len(numbers_box)
-
-		if current_numbers_count == numbers_count:
-			break
-
 		del current_box
 		current_box = search_box
-		current_numbers_count = numbers_count
 
 	print('Score:', sum(numbers_box))
 
