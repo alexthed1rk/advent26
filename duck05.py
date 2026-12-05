@@ -1,12 +1,10 @@
-import gc
 import itertools
-import zlib
 
 def input_day05():
 	with open('input05.txt') as file:
 		return file.read().rstrip()
 
-def run_command_part1(score: int, command: str) -> int:
+def run_command(score: int, command: str) -> int:
 	if command == '[9]':
 		score = score * 10 + 9
 	elif command == '[3]':
@@ -36,41 +34,6 @@ def run_command_part1(score: int, command: str) -> int:
 
 	return score
 
-def run_command_part2(score: int, command: str):
-	guard = 10_000
-
-	if command == '[9]':
-		guard = score * 10 + 9
-	elif command == '[3]':
-		guard = score * 10 + 3
-	elif command == '[5]':
-		guard = score * 10 + 5
-	elif command == '[*7]':
-		guard = score * 7
-	elif command == '[*9]':
-		guard = score * 9
-	elif command == '[/2]':
-		guard = score // 2
-	elif command == '[/3]':
-		guard = score // 3
-	elif command == '[0->9]':
-		score_string = str(score)\
-			.replace('0', '9')
-		guard = int(score_string)
-	elif command == '[1->9]':
-		score_string = str(score)\
-			.replace('1', '9')
-		guard = int(score_string)
-	elif command == '[oct]':
-		guard = int(oct(score)[2:])
-	elif command == '[bksp]':
-		guard = score // 10
-
-	if guard < 10_000:
-		return guard, True
-	else:
-		return score, False
-
 def solve_day05_part1(commands):
 	command_list = commands.split()
 	numbers_box = set()
@@ -79,7 +42,7 @@ def solve_day05_part1(commands):
 		for item in itertools.product(command_list, repeat=i):
 			score = 0
 			for command in item:
-				score = run_command_part1(score, command)
+				score = run_command(score, command)
 			if score not in numbers_box:
 				numbers_box.add(score)
 
@@ -93,7 +56,7 @@ def solve_day05_part2(commands):
 		for item in itertools.product(command_list, repeat=i):
 			score = 0
 			for command in item:
-				score = run_command_part1(score, command)
+				score = run_command(score, command)
 			if score not in numbers_box:
 				numbers_box.add(score)
 
@@ -104,8 +67,8 @@ def solve_day05_part2(commands):
 		search_box = set()
 		for item in current_box:
 			for command in command_list:
-				score, score_ok = run_command_part2(item, command)
-				if score_ok:
+				score = run_command(item, command)
+				if score < 10_000:
 					search_box.add(score)
 
 		if not search_box:
