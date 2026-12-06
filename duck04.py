@@ -30,7 +30,7 @@ def fill_code(a, b):
 	return fill
 
 # Advent of Code 2026
-# Day 4: Part 1
+# Day 4: Part 1, 2
 def solve_day04_part1(barcodes):
 	score = 0
 	for barcode in barcodes:
@@ -72,6 +72,36 @@ o??v???y
 	print('test_day04_part1')
 	solve_day04_part1(test1)
 	solve_day04_part1(input_day04())
+	print()
+
+def test_day04_part2():
+	test0 = """
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r
+"""\
+	.strip() \
+	.replace('?', '.') \
+	.splitlines()
+
+	test1 = [''.join(test0)]
+	test2 = [''.join(input_day04())]
+
+	print('test_day04_part2')
+	solve_day04_part1(test1)
+	solve_day04_part1(test2)
 
 if __name__ == '__main__':
 	test_day04_part1()
+	test_day04_part2()
