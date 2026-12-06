@@ -33,45 +33,28 @@ def fill_code(a, b):
 # Day 4: Part 1
 def solve_day04_part1(barcodes):
 	score = 0
-	left = 0
 	for barcode in barcodes:
-		charset = set(barcode)
+		for i in range(1, len(barcode) + 1):
+			masks = split_n(barcode, i)
+			mask = masks[0]
 
-		# case 1: '.' or a single char with '.'
-		if '.' in charset and len(charset) <= 2:
-			score += 1
-			# print(f'{barcode:<10}', charset)
-			continue
+			if len(masks) == 1:
+				score += len(mask)
+				break
 
-		# case 2: '.' isn't present and charset = barcode
-		if '.' not in charset and len(charset) == len(barcode):
-			score += len(charset)
-			# print(f'{barcode:<10}', charset)
-			continue
+			done = True
+			for round in masks[1:]:
+				match = match_code(mask, round)
+				if not match:
+					done = False
+					break
+				mask = fill_code(mask, round)
 
-		# case 3: all left len 2 are 'ii' so don't worry
-		if len(barcode) == 2 and len(charset) == 1:
-			score += 1
-			# print(f'{barcode:<10}', charset)
-			continue
+			if done:
+				score += len(mask)
+				break
 
-		# for i in range(2, len(barcode) + 1):
-			# masks = split_n(barcode, i)
-
-			# case 1: a single mask left:
-			# add mask width as score
-			# if len(masks) == 1:
-			# 	score += len(masks[0])
-			# 	print(f'{barcode:<10}', charset, masks)
-			# 	break
-
-			# break
-
-		# if done:
-
-		left += 1
-
-	print('Score:', score, 'Left:', left)
+	print('Score:', score)
 
 def test_day04_part1():
 	test1 = """
@@ -86,8 +69,9 @@ o??v???y
 	.replace('?', '.') \
 	.splitlines()
 
+	print('test_day04_part1')
 	solve_day04_part1(test1)
-	# solve_day04_part1(input_day04())
+	solve_day04_part1(input_day04())
 
 if __name__ == '__main__':
 	test_day04_part1()
