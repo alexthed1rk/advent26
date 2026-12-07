@@ -113,7 +113,6 @@ D is between E and B
 	print('test_day07')
 	solve_day07_part1(test)
 	solve_day07_part1(input_day07())
-	print()
 
 if __name__ == '__main__':
 	test_day07_part1()
