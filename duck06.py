@@ -1,6 +1,5 @@
 import math
 import typing
-from networkx.algorithms.connectivity.edge_augmentation import complement_edges
 import numpy as np
 import networkx as nx
 
