@@ -74,24 +74,23 @@ def define_system(commands, symbols):
 
 	return A, b
 
+def find_position(coeffs, id):
+	matrix = [0]*len(coeffs)
+	matrix[id] = 1
+	matrix = np.array(matrix, dtype=np.float32)
+	return matrix @ coeffs
+
 def solve_day07_part1(commands):
 	symbols = detect_symbols(commands)
 	A, b = define_system(commands, symbols)
-	x = np.linalg.lstsq(A, b)[0]
+	coeffs = np.linalg.lstsq(A, b)[0]
 
-	M = [0]*len(symbols)
-	M[symbols['SHOVEL']] = 1
-	M = np.array(M, dtype=np.float32)
-	shovel = M @ x
-
+	shovel = find_position(coeffs, symbols['SHOVEL'])
 	print('Shovel:', shovel)
 
 	if 'X' in symbols:
-		M = [0]*len(symbols)
-		M[symbols['X']] = 1
-		M = np.array(M, dtype=np.float32)
-		shovel = M @ x
-		print('Shovel:', shovel)
+		x = find_position(coeffs, symbols['X'])
+		print('X:', x)
 
 def test_day07_part1():
 	test = """
