@@ -67,10 +67,10 @@ def define_system(commands, symbols):
 
 	return A, b
 
-def find_position(coeffs, id):
-	matrix = [0]*len(coeffs)
-	matrix[id] = 1
-	matrix = np.array(matrix, dtype=np.float32)
+def find_position(coeffs, index):
+	n_cols = len(coeffs)
+	matrix = np.zeros(shape=(1, n_cols), dtype=np.float32)
+	matrix[0, index] = 1.0
 	return matrix @ coeffs
 
 def solve_day07_part1(commands):
