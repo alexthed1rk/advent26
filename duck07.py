@@ -2,9 +2,38 @@ def input_day07():
 	with open('input07.txt') as file:
 		return file.read().strip().splitlines()
 
-def solve_day07_part1(commands):
+def detect_symbols(commands):
+	counter = 0
+	locations = dict()
 	for command in commands:
-		print(command)
+		shards = command.split()
+
+		item = shards[0]
+		if item not in locations:
+			locations[item] = counter
+			counter += 1
+
+		if 'from' in shards:
+			item = shards[-1]
+			if item not in locations:
+				locations[item] = counter
+				counter += 1
+
+		if 'between' in shards:
+			item = shards[-1]
+			if item not in locations:
+				locations[item] = counter
+				counter += 1
+
+			item = shards[3]
+			if item not in locations:
+				locations[item] = counter
+				counter += 1
+	return locations
+
+def solve_day07_part1(commands):
+	symbols = detect_symbols(commands)
+	print(symbols)
 
 def test_day07_part1():
 	test = """
