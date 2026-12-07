@@ -1,10 +1,15 @@
+import typing
 import numpy as np
+import numpy.typing as npt
 
-def input_day07():
+type Matrix = npt.NDArray[np.float32]
+type Input = list[str] | list[typing.LiteralString]
+
+def input_day07() -> list[str]:
 	with open('input07.txt') as file:
 		return file.read().strip().splitlines()
 
-def detect_symbols(commands):
+def detect_symbols(commands: Input) -> dict[str, int]:
 	index = 0
 	symbols = dict()
 	for command in commands:
@@ -36,7 +41,7 @@ def detect_symbols(commands):
 
 	return symbols
 
-def define_system(commands, symbols):
+def define_system(commands: Input, symbols: dict[str, int]) -> tuple[Matrix, Matrix]:
 	n_rows, n_cols = len(commands), len(symbols)
 
 	A = np.zeros(shape=(n_rows, n_cols), dtype=np.float32)
@@ -73,13 +78,13 @@ def define_system(commands, symbols):
 
 	return A, b
 
-def find_position(coeffs, index):
+def find_position(coeffs: Matrix, index: int) -> Matrix:
 	n_cols = len(coeffs)
 	matrix = np.zeros(shape=(1, n_cols), dtype=np.float32)
 	matrix[0, index] = 1.0
 	return matrix @ coeffs
 
-def solve_day07_part1(commands):
+def solve_day07_part1(commands: Input):
 	symbols = detect_symbols(commands)
 	A, b = define_system(commands, symbols)
 	coeffs = np.linalg.lstsq(A, b)[0]
