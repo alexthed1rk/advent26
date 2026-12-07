@@ -5,33 +5,36 @@ def input_day07():
 		return file.read().strip().splitlines()
 
 def detect_symbols(commands):
-	counter = 0
-	locations = dict()
+	index = 0
+	symbols = dict()
 	for command in commands:
 		shards = command.split()
 
 		item = shards[0]
-		if item not in locations:
-			locations[item] = counter
-			counter += 1
+		if item not in symbols:
+			symbols[item] = index
+			index += 1
 
 		if 'from' in shards:
 			item = shards[-1]
-			if item not in locations:
-				locations[item] = counter
-				counter += 1
+			if item not in symbols:
+				symbols[item] = index
+				index += 1
+			continue
 
 		if 'between' in shards:
 			item = shards[-1]
-			if item not in locations:
-				locations[item] = counter
-				counter += 1
+			if item not in symbols:
+				symbols[item] = index
+				index += 1
 
 			item = shards[3]
-			if item not in locations:
-				locations[item] = counter
-				counter += 1
-	return locations
+			if item not in symbols:
+				symbols[item] = index
+				index += 1
+			continue
+
+	return symbols
 
 def define_system(commands, symbols):
 	n_rows, n_cols = len(commands), len(symbols)
@@ -49,6 +52,7 @@ def define_system(commands, symbols):
 			itemB = shards[-1].split(',')
 			b[index, 0] = int(itemB[0])
 			b[index, 1] = int(itemB[1])
+			continue
 
 		if 'from' in shards:
 			itemB = shards[-1]
@@ -57,6 +61,7 @@ def define_system(commands, symbols):
 			itemC = shards[2].split(',')
 			b[index, 0] = int(itemC[0])
 			b[index, 1] = int(itemC[1])
+			continue
 
 		if 'between' in shards:
 			itemB = shards[3]
@@ -64,6 +69,7 @@ def define_system(commands, symbols):
 
 			itemC = shards[-1]
 			A[index, symbols[itemC]] = -0.5
+			continue
 
 	return A, b
 
