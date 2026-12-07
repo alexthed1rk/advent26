@@ -34,43 +34,36 @@ def detect_symbols(commands):
 	return locations
 
 def define_system(commands, symbols):
-	n_cols = len(symbols)
-	zero = [0]*n_cols
-	A = list()
-	b = list()
+	n_rows, n_cols = len(commands), len(symbols)
 
-	for command in commands:
+	A = np.zeros(shape=(n_rows, n_cols), dtype=np.float32)
+	b = np.zeros(shape=(n_rows, 2), dtype=np.float32)
+
+	for index, command in enumerate(commands):
 		shards = command.split()
 
-		bi = [0, 0]
-		Ai = zero.copy()
-
 		itemA = shards[0]
-		Ai[symbols[itemA]] = 1
+		A[index, symbols[itemA]] = 1.0
 
 		if 'at' in shards:
 			itemB = shards[-1].split(',')
-			bi = [int(itemB[0]), int(itemB[1])]
+			b[index, 0] = int(itemB[0])
+			b[index, 1] = int(itemB[1])
 
 		if 'from' in shards:
 			itemB = shards[-1]
-			Ai[symbols[itemB]] = -1
+			A[index, symbols[itemB]] = -1.0
 
 			itemC = shards[2].split(',')
-			bi = [int(itemC[0]), int(itemC[1])]
+			b[index, 0] = int(itemC[0])
+			b[index, 1] = int(itemC[1])
 
 		if 'between' in shards:
 			itemB = shards[3]
-			Ai[symbols[itemB]] = -0.5
+			A[index, symbols[itemB]] = -0.5
 
 			itemC = shards[-1]
-			Ai[symbols[itemC]] = -0.5
-
-		A.append(Ai)
-		b.append(bi)
-
-	A = np.array(A, dtype=np.float32)
-	b = np.array(b, dtype=np.float32)
+			A[index, symbols[itemC]] = -0.5
 
 	return A, b
 
