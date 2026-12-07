@@ -31,9 +31,38 @@ def detect_symbols(commands):
 				counter += 1
 	return locations
 
+def define_system(commands, symbols):
+	n_cols = len(symbols)
+	zero = [0]*n_cols
+	A = list()
+	b = list()
+
+	for command in commands:
+		shards = command.split()
+		print(shards)
+
+		bi = [0, 0]
+		Ai = zero.copy()
+		itemA = shards[0]
+		if 'at' in shards:
+			Ai[symbols[itemA]] = 1
+			itemB = shards[-1].split(',')
+			bi = [int(itemB[0]), int(itemB[1])]
+
+		A.append(Ai)
+		b.append(bi)
+
+	return A, b
+
 def solve_day07_part1(commands):
 	symbols = detect_symbols(commands)
-	print(symbols)
+	A, b = define_system(commands, symbols)
+
+	for row in A:
+		print(row)
+
+	for row in b:
+		print(row)
 
 def test_day07_part1():
 	test = """
