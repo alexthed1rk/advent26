@@ -110,7 +110,7 @@ D is between E and B
 	.strip() \
 	.splitlines()
 
-	print('test_day07_part1')
+	print('test_day07')
 	solve_day07_part1(test)
 	solve_day07_part1(input_day07())
 	print()
