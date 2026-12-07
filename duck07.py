@@ -1,3 +1,5 @@
+import numpy as np
+
 def input_day07():
 	with open('input07.txt') as file:
 		return file.read().strip().splitlines()
@@ -39,30 +41,50 @@ def define_system(commands, symbols):
 
 	for command in commands:
 		shards = command.split()
-		print(shards)
 
 		bi = [0, 0]
 		Ai = zero.copy()
+
 		itemA = shards[0]
+		Ai[symbols[itemA]] = 1
+
 		if 'at' in shards:
-			Ai[symbols[itemA]] = 1
 			itemB = shards[-1].split(',')
 			bi = [int(itemB[0]), int(itemB[1])]
 
+		if 'from' in shards:
+			itemB = shards[-1]
+			Ai[symbols[itemB]] = -1
+
+			itemC = shards[2].split(',')
+			bi = [int(itemC[0]), int(itemC[1])]
+
+		if 'between' in shards:
+			itemB = shards[3]
+			Ai[symbols[itemB]] = -0.5
+
+			itemC = shards[-1]
+			Ai[symbols[itemC]] = -0.5
+
 		A.append(Ai)
 		b.append(bi)
+
+	A = np.array(A, dtype=np.float32)
+	b = np.array(b, dtype=np.float32)
 
 	return A, b
 
 def solve_day07_part1(commands):
 	symbols = detect_symbols(commands)
 	A, b = define_system(commands, symbols)
+	x = np.linalg.lstsq(A, b)[0]
 
-	for row in A:
-		print(row)
+	M = [0]*len(symbols)
+	M[symbols['SHOVEL']] = 1
+	M = np.array(M, dtype=np.float32)
+	shovel = M @ x
 
-	for row in b:
-		print(row)
+	print('Shovel:', shovel)
 
 def test_day07_part1():
 	test = """
