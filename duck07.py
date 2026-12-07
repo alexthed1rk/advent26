@@ -86,6 +86,13 @@ def solve_day07_part1(commands):
 
 	print('Shovel:', shovel)
 
+	if 'X' in symbols:
+		M = [0]*len(symbols)
+		M[symbols['X']] = 1
+		M = np.array(M, dtype=np.float32)
+		shovel = M @ x
+		print('Shovel:', shovel)
+
 def test_day07_part1():
 	test = """
 A is at 10606,13707
