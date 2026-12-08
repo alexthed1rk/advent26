@@ -28,7 +28,7 @@ def solve_day08_part1(input: Input):
 
 	indices = list()
 	for round in range(start-1, start-1+length):
-		index = round - len(seed)
+		index = round - seed_length
 		index = unwind_index(index, seed_length)
 
 		while index >= 0:
@@ -48,7 +48,7 @@ def solve_day08_part2(input: Input):
 
 	indices = list()
 	for round in range(start-1, start-1+length):
-		index = round - len(seed)
+		index = round - seed_length
 		index = unwind_index(index, seed_length)
 
 		while index >= 0:
