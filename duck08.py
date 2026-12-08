@@ -7,8 +7,20 @@ def input_day08() -> list[str]:
 		return file.read().strip().splitlines()
 
 def solve_day08_part1(input: Input):
-	for line in input:
-		print(line)
+	seed   = input[0].split(' ')[-1]
+	start  = int(input[1].split(' ')[-1])
+	length = int(input[2].split(' ')[-1])
+
+	index = 0
+	while True:
+		if len(seed) > start + length - index:
+			break
+
+		seed = seed + seed[:index+1][::-1]
+		seed = seed[1:]
+		index += 1
+
+	print("Seed:", seed[start-index-1:start+length-index-1])
 
 def test_day08_part1():
 	test = """
