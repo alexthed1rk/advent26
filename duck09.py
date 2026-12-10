@@ -1,0 +1,69 @@
+
+def find_mainboard_cost(mainboard):
+	trace_cost = {
+		'|': 2,
+		'-': 3,
+		'F': 5,
+		'7': 7,
+		'L': 11,
+		'J': 13,
+	}
+
+	mainboard_cost = 0
+	for row_index, row in enumerate(mainboard):
+		for col_index, item in enumerate(row):
+			if item not in '.#':
+				mainboard_cost += trace_cost[item] * (1 + row_index + 1000 * col_index)
+	return mainboard_cost
+
+def test_find_mainboard_cost():
+	test1 = """
+F-7#F7
+L.....
+F..JF.
+L..7..
+F.....
+L-J#LJ
+"""\
+	.strip() \
+	.splitlines()
+
+	test2 = """
+F-7
+|#|
+L-J
+"""\
+	.strip() \
+	.splitlines()
+
+	test3 = """
+F7F-.....7
+|||F..|L..
+..||FJL-..
+...LJF-..J
+L..7#L..-7
+F..JF-.F7|
+|F7#L..|||
+|||F...JLJ
+||||..---7
+LJLJL----J
+"""\
+	.strip() \
+	.splitlines()
+
+	mainboard_cost1 = find_mainboard_cost(test1)
+	assert mainboard_cost1 == 290521, 'Mainboard Cost1 mismatch'
+
+	mainboard_cost2 = find_mainboard_cost(test2)
+	assert mainboard_cost2 == 50104, 'Mainboard Cost2 mismatch'
+
+	mainboard_cost3 = find_mainboard_cost(test3)
+	assert mainboard_cost3 == 1853455, 'Mainboard Cost3 mismatch'
+
+	print('Test Find Mainboard Cost:')
+	print('Mainboard Cost1:', mainboard_cost1)
+	print('Mainboard Cost2:', mainboard_cost2)
+	print('Mainboard Cost3:', mainboard_cost3)
+
+if __name__ == '__main__':
+	test_find_mainboard_cost()
