@@ -1,4 +1,31 @@
 
+def is_out_of_bounds(i, j, n):
+	return not (0 <= i < n and 0 <= j < n)
+
+def is_t_bound(mainboard, i, j):
+	n = len(mainboard)
+	if not is_out_of_bounds(i-1, j, n):
+		return mainboard[i-1][j] in '#-LJ'
+	return True
+
+def is_b_bound(mainboard, i, j):
+	n = len(mainboard)
+	if not is_out_of_bounds(i+1, j, n):
+		return mainboard[i+1][j] in '#-F7'
+	return True
+
+def is_l_bound(mainboard, i, j):
+	n = len(mainboard)
+	if not is_out_of_bounds(i, j-1, n):
+		return mainboard[i][j-1] in '#|7J'
+	return True
+
+def is_r_bound(mainboard, i, j):
+	n = len(mainboard)
+	if not is_out_of_bounds(i, j+1, n):
+		return mainboard[i][j+1] in '#|FL'
+	return True
+
 def find_mainboard_cost(mainboard):
 	trace_cost = {
 		'|': 2,
