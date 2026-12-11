@@ -1,33 +1,33 @@
 
-def is_out_of_bounds(i, j, n):
+def is_out_of_bounds(mainboard, i, j):
+	n = len(mainboard)
 	return not (0 <= i < n and 0 <= j < n)
 
 def is_t_bound(mainboard, i, j):
-	n = len(mainboard)
-	if not is_out_of_bounds(i-1, j, n):
+	if not is_out_of_bounds(mainboard, i-1, j):
 		return mainboard[i-1][j] in '#-LJ'
 	return True
 
 def is_b_bound(mainboard, i, j):
-	n = len(mainboard)
-	if not is_out_of_bounds(i+1, j, n):
+	if not is_out_of_bounds(mainboard, i+1, j):
 		return mainboard[i+1][j] in '#-F7'
 	return True
 
 def is_l_bound(mainboard, i, j):
-	n = len(mainboard)
-	if not is_out_of_bounds(i, j-1, n):
+	if not is_out_of_bounds(mainboard, i, j-1):
 		return mainboard[i][j-1] in '#|7J'
 	return True
 
 def is_r_bound(mainboard, i, j):
-	n = len(mainboard)
-	if not is_out_of_bounds(i, j+1, n):
+	if not is_out_of_bounds(mainboard, i, j+1):
 		return mainboard[i][j+1] in '#|FL'
 	return True
 
 def is_damaged_trace(mainboard, i, j):
-	return mainboard[i][j] == '.'
+	return (
+		not is_out_of_bounds(mainboard, i, j)
+		and mainboard[i][j] == '.'
+	)
 
 def is_F_trace(mainboard, i, j):
 	return (
@@ -61,6 +61,22 @@ def is_J_trace(mainboard, i, j):
 		and not is_l_bound(mainboard, i, j)
 	)
 
+def is_V_trace(mainboard, i, j):
+	return (
+		not is_t_bound(mainboard, i, j)
+		and not is_b_bound(mainboard, i, j)
+		and not is_damaged_trace(mainboard, i-1, j)
+		and not is_damaged_trace(mainboard, i+1, j)
+	)
+
+def is_H_trace(mainboard, i, j):
+	return (
+		not is_l_bound(mainboard, i, j)
+		and not is_r_bound(mainboard, i, j)
+		and not is_damaged_trace(mainboard, i, j-1)
+		and not is_damaged_trace(mainboard, i, j+1)
+	)
+
 def fix_mainboard(mainboard, i, j):
 	if is_damaged_trace(mainboard, i, j):
 		if is_F_trace(mainboard, i, j):
@@ -71,6 +87,10 @@ def fix_mainboard(mainboard, i, j):
 			return 'L', True
 		if is_J_trace(mainboard, i, j):
 			return 'J', True
+		if is_V_trace(mainboard, i, j):
+			return '|', True
+		if is_H_trace(mainboard, i, j):
+			return '|', True
 	return mainboard[i][j], False
 
 def find_mainboard_cost(mainboard):
