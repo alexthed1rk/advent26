@@ -163,6 +163,7 @@ def is_7_trace_cost(mainboard, i, j):
 
 def fix_trace(mainboard, i, j):
 	if is_damaged_trace(mainboard, i, j):
+		# exact rules set
 		if is_V_trace(mainboard, i, j):
 			return '|', False
 		if is_H_trace(mainboard, i, j):
@@ -175,6 +176,8 @@ def fix_trace(mainboard, i, j):
 			return 'L', False
 		if is_J_trace(mainboard, i, j):
 			return 'J', False
+
+		# relaxed rules set
 		if is_V_trace_relax(mainboard, i, j):
 			return '|', False
 		if is_H_trace_relax(mainboard, i, j):
@@ -187,6 +190,8 @@ def fix_trace(mainboard, i, j):
 			return 'L', False
 		if is_J_trace_relax(mainboard, i, j):
 			return 'J', False
+
+		# cost based rules set
 		if is_F_trace_cost(mainboard, i, j):
 			return 'F', False
 		if is_7_trace_cost(mainboard, i, j):
