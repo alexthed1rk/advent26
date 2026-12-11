@@ -26,6 +26,53 @@ def is_r_bound(mainboard, i, j):
 		return mainboard[i][j+1] in '#|FL'
 	return True
 
+def is_damaged_trace(mainboard, i, j):
+	return mainboard[i][j] == '.'
+
+def is_F_trace(mainboard, i, j):
+	return (
+		is_t_bound(mainboard, i, j)
+		and is_l_bound(mainboard, i, j)
+		and not is_r_bound(mainboard, i, j)
+		and not is_b_bound(mainboard, i, j)
+	)
+
+def is_7_trace(mainboard, i, j):
+	return (
+		is_t_bound(mainboard, i, j)
+		and is_r_bound(mainboard, i, j)
+		and not is_l_bound(mainboard, i, j)
+		and not is_b_bound(mainboard, i, j)
+	)
+
+def is_L_trace(mainboard, i, j):
+	return (
+		is_l_bound(mainboard, i, j)
+		and is_b_bound(mainboard, i, j)
+		and not is_t_bound(mainboard, i, j)
+		and not is_r_bound(mainboard, i, j)
+	)
+
+def is_J_trace(mainboard, i, j):
+	return (
+		is_r_bound(mainboard, i, j)
+		and is_b_bound(mainboard, i, j)
+		and not is_t_bound(mainboard, i, j)
+		and not is_l_bound(mainboard, i, j)
+	)
+
+def fix_mainboard(mainboard, i, j):
+	if is_damaged_trace(mainboard, i, j):
+		if is_F_trace(mainboard, i, j):
+			return 'F', True
+		if is_7_trace(mainboard, i, j):
+			return '7', True
+		if is_L_trace(mainboard, i, j):
+			return 'L', True
+		if is_J_trace(mainboard, i, j):
+			return 'J', True
+	return mainboard[i][j], False
+
 def find_mainboard_cost(mainboard):
 	trace_cost = {
 		'|': 2,
