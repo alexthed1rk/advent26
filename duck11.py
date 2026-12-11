@@ -1,4 +1,8 @@
 
+def input_day11():
+	with open('input11.txt') as file:
+		return file.read().strip().splitlines()
+
 def solve_day11_part1(commands):
 	score = 2026
 	for command in commands:
@@ -38,6 +42,7 @@ acc = acc + -359
 
 	print('test_day11_part1')
 	solve_day11_part1(test)
+	solve_day11_part1(input_day11())
 
 if __name__ == '__main__':
 	test_day11_part1()
