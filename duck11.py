@@ -31,7 +31,7 @@ def solve_day11_part2(commands):
 			a0 = +1
 			a1 = +1 * int(items[4])
 		else:
-			a0= -1
+			a0 = -1
 			a1 = -1 * int(items[2])
 
 		a2 = 0
