@@ -77,6 +77,36 @@ def is_H_trace(mainboard, i, j):
 		and not is_damaged_trace(mainboard, i, j+1)
 	)
 
+def is_V_trace_relax(mainboard, i, j):
+	return (
+		is_l_bound(mainboard, i, j)
+		and is_r_bound(mainboard, i, j)
+		and (
+			(
+				not is_t_bound(mainboard, i, j)
+				and not is_damaged_trace(mainboard, i-1, j))
+			or (
+				not is_b_bound(mainboard, i, j)
+				and not is_damaged_trace(mainboard, i+1, j)
+			)
+		)
+	)
+
+def is_H_trace_relax(mainboard, i, j):
+	return (
+		is_t_bound(mainboard, i, j)
+		and is_b_bound(mainboard, i, j)
+		and (
+			(
+				not is_l_bound(mainboard, i, j)
+				and not is_damaged_trace(mainboard, i, j-1))
+			or (
+				not is_r_bound(mainboard, i, j)
+				and not is_damaged_trace(mainboard, i, j+1)
+			)
+		)
+	)
+
 def fix_trace(mainboard, i, j):
 	if is_damaged_trace(mainboard, i, j):
 		if is_F_trace(mainboard, i, j):
@@ -90,6 +120,11 @@ def fix_trace(mainboard, i, j):
 		if is_V_trace(mainboard, i, j):
 			return '|', True
 		if is_H_trace(mainboard, i, j):
+			return '-', True
+
+		if is_V_trace_relax(mainboard, i, j):
+			return '|', True
+		if is_H_trace_relax(mainboard, i, j):
 			return '-', True
 	return mainboard[i][j], False
 
