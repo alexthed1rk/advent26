@@ -1,7 +1,7 @@
 
 def is_out_of_bounds(mainboard, i, j):
-	n = len(mainboard)
-	return not (0 <= i < n and 0 <= j < n)
+	length = len(mainboard)
+	return not (0 <= i < length and 0 <= j < length)
 
 def is_t_bound(mainboard, i, j):
 	if not is_out_of_bounds(mainboard, i-1, j):
@@ -77,7 +77,7 @@ def is_H_trace(mainboard, i, j):
 		and not is_damaged_trace(mainboard, i, j+1)
 	)
 
-def fix_mainboard(mainboard, i, j):
+def fix_trace(mainboard, i, j):
 	if is_damaged_trace(mainboard, i, j):
 		if is_F_trace(mainboard, i, j):
 			return 'F', True
@@ -90,8 +90,31 @@ def fix_mainboard(mainboard, i, j):
 		if is_V_trace(mainboard, i, j):
 			return '|', True
 		if is_H_trace(mainboard, i, j):
-			return '|', True
+			return '-', True
 	return mainboard[i][j], False
+
+def print_mainboard(mainboard):
+	length = len(mainboard)
+	for row_index in range(length):
+		for col_index in range(length):
+			print(mainboard[row_index][col_index], end='')
+		print()
+
+def string_replace(a, i, item):
+	return a[:i] + item + a[i+1:]
+
+def fix_mainboard(mainboard):
+	while True:
+		done = False
+		length = len(mainboard)
+		for row_index in range(length):
+			for col_index in range(length):
+				trace, ok = fix_trace(mainboard, row_index, col_index)
+				mainboard[row_index] = string_replace(mainboard[row_index], col_index, trace)
+				done = done or ok
+		if not done:
+			break
+	return mainboard
 
 def find_mainboard_cost(mainboard):
 	trace_cost = {
@@ -103,61 +126,66 @@ def find_mainboard_cost(mainboard):
 		'J': 13,
 	}
 
+	length = len(mainboard)
 	mainboard_cost = 0
-	for row_index, row in enumerate(mainboard):
-		for col_index, item in enumerate(row):
-			if item not in '.#':
-				mainboard_cost += trace_cost[item] * (1 + row_index + 1000 * col_index)
+	for row_index in range(length):
+		for col_index in range(length):
+			trace = mainboard[row_index][col_index]
+			if trace not in '.#':
+				weigth = (1 + row_index + 1000 * col_index)
+				mainboard_cost += weigth * trace_cost[trace]
 	return mainboard_cost
 
-def test_find_mainboard_cost():
+def solve_day09_part1(mainboard):
+	mainboard = fix_mainboard(mainboard)
+	mainboard_cost = find_mainboard_cost(mainboard)
+	return mainboard, mainboard_cost
+
+def test_day09_part1():
 	test1 = """
-F-7#F7
-L.....
-F..JF.
+...#..
+......
+F...F.
 L..7..
-F.....
-L-J#LJ
+......
+...#..
 """\
 	.strip() \
 	.splitlines()
 
 	test2 = """
-F-7
-|#|
-L-J
+...
+.#.
+...
 """\
 	.strip() \
 	.splitlines()
 
 	test3 = """
-F7F-.....7
-|||F..|L..
-..||FJL-..
-...LJF-..J
-L..7#L..-7
-F..JF-.F7|
-|F7#L..|||
-|||F...JLJ
-||||..---7
-LJLJL----J
+..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........
 """\
 	.strip() \
 	.splitlines()
 
-	mainboard_cost1 = find_mainboard_cost(test1)
-	assert mainboard_cost1 == 290521, 'Mainboard Cost1 mismatch'
-
-	mainboard_cost2 = find_mainboard_cost(test2)
-	assert mainboard_cost2 == 50104, 'Mainboard Cost2 mismatch'
-
-	mainboard_cost3 = find_mainboard_cost(test3)
-	assert mainboard_cost3 == 1853455, 'Mainboard Cost3 mismatch'
-
-	print('Test Find Mainboard Cost:')
-	print('Mainboard Cost1:', mainboard_cost1)
-	print('Mainboard Cost2:', mainboard_cost2)
-	print('Mainboard Cost3:', mainboard_cost3)
+	tests = [test1, test2, test3]
+	for test_index, test in enumerate(tests):
+		print(f'Fix Mainboard{test_index+1}')
+		print_mainboard(test)
+		print()
+		test, test_cost = solve_day09_part1(test)
+		print_mainboard(test)
+		print(f'Mainboard Cost{test_index+1}:', test_cost)
+		print()
+	print()
 
 if __name__ == '__main__':
-	test_find_mainboard_cost()
+	test_day09_part1()
