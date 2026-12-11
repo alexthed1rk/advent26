@@ -161,6 +161,28 @@ def is_7_trace_cost(mainboard, i, j):
 		and not is_damaged_trace(mainboard, i+1, j)
 	)
 
+def is_L_trace_cost(mainboard, i, j):
+	return (
+		is_l_bound(mainboard, i, j)
+		and not is_r_bound(mainboard, i, j)
+		and not is_damaged_trace(mainboard, i, j+1)
+	) or (
+		is_b_bound(mainboard, i, j)
+		and not is_t_bound(mainboard, i, j)
+		and not is_damaged_trace(mainboard, i-1, j)
+	)
+
+def is_J_trace_cost(mainboard, i, j):
+	return (
+		is_r_bound(mainboard, i, j)
+		and not is_l_bound(mainboard, i, j)
+		and not is_damaged_trace(mainboard, i, j-1)
+	) or (
+		is_b_bound(mainboard, i, j)
+		and not is_t_bound(mainboard, i, j)
+		and not is_damaged_trace(mainboard, i-1, j)
+	)
+
 def fix_trace(mainboard, i, j):
 	if is_damaged_trace(mainboard, i, j):
 		# exact rules set
@@ -196,6 +218,10 @@ def fix_trace(mainboard, i, j):
 			return 'F', False
 		if is_7_trace_cost(mainboard, i, j):
 			return '7', False
+		if is_L_trace_cost(mainboard, i, j):
+			return 'L', False
+		if is_J_trace_cost(mainboard, i, j):
+			return 'J', False
 	return mainboard[i][j], True
 
 def print_mainboard(mainboard):
