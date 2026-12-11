@@ -144,9 +144,10 @@ def fix_mainboard(mainboard):
 		length = len(mainboard)
 		for row_index in range(length):
 			for col_index in range(length):
-				trace, ok = fix_trace(mainboard, row_index, col_index)
-				mainboard[row_index] = string_replace(mainboard[row_index], col_index, trace)
-				done = done or ok
+				trace, trace_ok = fix_trace(mainboard, row_index, col_index)
+				if trace_ok:
+					mainboard[row_index] = string_replace(mainboard[row_index], col_index, trace)
+				done = done or trace_ok
 		if not done:
 			break
 	return mainboard
