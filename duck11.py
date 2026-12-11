@@ -1,8 +1,22 @@
 
 def solve_day11_part1(commands):
+	score = 2026
 	for command in commands:
 		items = command.split(' ')
-		print(items)
+		run_command = True
+
+		if 'if' in items:
+			test1 = items[-2] == '<' and score < int(items[-1])
+			test2 = items[-2] == '>' and score > int(items[-1])
+			run_command = test1 or test2
+
+		if run_command:
+			if items[2] == 'acc':
+				score = score + int(items[4])
+			else:
+				score = int(items[2]) - score
+
+	print('Score:', score)
 
 def test_day11_part1():
 	test = """
