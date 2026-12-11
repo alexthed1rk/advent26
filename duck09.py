@@ -144,6 +144,21 @@ def is_F_trace_cost(mainboard, i, j):
 		is_l_bound(mainboard, i, j)
 		and not is_r_bound(mainboard, i, j)
 		and not is_damaged_trace(mainboard, i, j+1)
+	) or (
+		is_t_bound(mainboard, i, j)
+		and not is_b_bound(mainboard, i, j)
+		and not is_damaged_trace(mainboard, i+1, j)
+	)
+
+def is_7_trace_cost(mainboard, i, j):
+	return (
+		is_r_bound(mainboard, i, j)
+		and not is_l_bound(mainboard, i, j)
+		and not is_damaged_trace(mainboard, i, j-1)
+	) or (
+		is_t_bound(mainboard, i, j)
+		and not is_b_bound(mainboard, i, j)
+		and not is_damaged_trace(mainboard, i+1, j)
 	)
 
 def fix_trace(mainboard, i, j):
@@ -174,14 +189,13 @@ def fix_trace(mainboard, i, j):
 			return 'J', False
 		if is_F_trace_cost(mainboard, i, j):
 			return 'F', False
+		if is_7_trace_cost(mainboard, i, j):
+			return '7', False
 	return mainboard[i][j], True
 
 def print_mainboard(mainboard):
-	length = len(mainboard)
-	for row_index in range(length):
-		for col_index in range(length):
-			print(mainboard[row_index][col_index], end='')
-		print()
+	for item in mainboard:
+		print(item)
 
 def string_replace(a, i, item):
 	return a[:i] + item + a[i+1:]
@@ -225,6 +239,10 @@ def solve_day09_part1(mainboard):
 	mainboard_cost = find_mainboard_cost(mainboard)
 	return mainboard, mainboard_cost
 
+def input_day09():
+	with open('input09.txt') as file:
+		return file.read().strip().splitlines()
+
 def test_day09_part1():
 	test1 = """
 ...#..
@@ -260,7 +278,7 @@ L...#...-.
 	.strip() \
 	.splitlines()
 
-	tests = [test1, test2, test3]
+	tests = [test1, test2, test3, input_day09()]
 	for test_index, test in enumerate(tests):
 		print(f'Fix Mainboard{test_index+1}')
 		print_mainboard(test)
