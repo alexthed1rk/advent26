@@ -23,9 +23,26 @@ def solve_day11_part1(commands):
 	print('Score:', score)
 
 def solve_day11_part2(commands):
-	score = [[2026, 2026]]
+	scores = [[2026, 2026]]
 	for command in reversed(commands):
+		items = command.split(' ')
+
+		if items[2] == 'acc':
+			a0 = +1
+			a1 = +1 * int(items[4])
+		else:
+			a0= -1
+			a1 = -1 * int(items[2])
+
+		a2 = 0
+		is_lt, is_gt = False, False
+		if 'if' in items:
+			is_lt = items[-2] == '<'
+			it_gt = items[-2] == '>'
+			a2 = int(items[-1])
+
 		print(command)
+		print(f'a0: {a0}, a1:{a1}, is_lt:{is_lt}, is_gt:{is_gt}, a2:{a2}')
 
 def test_day11_part1():
 	test = """
