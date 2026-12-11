@@ -141,31 +141,31 @@ def is_H_trace_relax(mainboard, i, j):
 
 def fix_trace(mainboard, i, j):
 	if is_damaged_trace(mainboard, i, j):
-		if is_F_trace(mainboard, i, j):
-			return 'F', True
-		if is_7_trace(mainboard, i, j):
-			return '7', True
-		if is_L_trace(mainboard, i, j):
-			return 'L', True
-		if is_J_trace(mainboard, i, j):
-			return 'J', True
 		if is_V_trace(mainboard, i, j):
-			return '|', True
+			return '|', False
 		if is_H_trace(mainboard, i, j):
-			return '-', True
-		if is_F_trace_relax(mainboard, i, j):
-			return 'F', True
-		if is_7_trace_relax(mainboard, i, j):
-			return '7', True
-		if is_L_trace_relax(mainboard, i, j):
-			return 'L', True
-		if is_J_trace_relax(mainboard, i, j):
-			return 'J', True
+			return '-', False
+		if is_F_trace(mainboard, i, j):
+			return 'F', False
+		if is_7_trace(mainboard, i, j):
+			return '7', False
+		if is_L_trace(mainboard, i, j):
+			return 'L', False
+		if is_J_trace(mainboard, i, j):
+			return 'J', False
 		if is_V_trace_relax(mainboard, i, j):
-			return '|', True
+			return '|', False
 		if is_H_trace_relax(mainboard, i, j):
-			return '-', True
-	return mainboard[i][j], False
+			return '-', False
+		if is_F_trace_relax(mainboard, i, j):
+			return 'F', False
+		if is_7_trace_relax(mainboard, i, j):
+			return '7', False
+		if is_L_trace_relax(mainboard, i, j):
+			return 'L', False
+		if is_J_trace_relax(mainboard, i, j):
+			return 'J', False
+	return mainboard[i][j], True
 
 def print_mainboard(mainboard):
 	length = len(mainboard)
@@ -179,15 +179,15 @@ def string_replace(a, i, item):
 
 def fix_mainboard(mainboard):
 	while True:
-		done = False
+		not_done = False
 		length = len(mainboard)
 		for row_index in range(length):
 			for col_index in range(length):
 				trace, trace_ok = fix_trace(mainboard, row_index, col_index)
-				if trace_ok:
+				if not trace_ok:
 					mainboard[row_index] = string_replace(mainboard[row_index], col_index, trace)
-				done = done or trace_ok
-		if not done:
+				not_done = not_done or not trace_ok
+		if not not_done:
 			break
 	return mainboard
 
