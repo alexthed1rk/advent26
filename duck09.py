@@ -245,8 +245,8 @@ L...#...-.
 	tests = [test1, test2, test3, input_day09()]
 	for test_index, test in enumerate(tests):
 		print(f'Fix Mainboard{test_index+1}')
-		print_mainboard(test)
-		print()
+		# print_mainboard(test)
+		# print()
 		test, test_cost = solve_day09_part1(test)
 		print_mainboard(test)
 		print(f'Mainboard Cost{test_index+1}:', test_cost)
